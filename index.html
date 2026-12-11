@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сайт152 — проверка сайта на 152-ФЗ: за что могут оштрафовать (тестовая версия)</title>
+<meta name="description" content="Бесплатная проверка сайта на требования о персональных данных: формы, согласия, cookie, счётчики, передача данных за рубеж. Штрафы и инструкция по исправлению.">
+<style>
+:root{
+ --ink:#0B1220;--ink2:#2B3445;--mut:#5B6576;--soft:#8A93A3;--line:#E6E2D8;--line2:#EEEBE3;
+ --paper:#F7F5F0;--card:#FFFFFF;--acc:#2F5BFF;--acc2:#1E3FCC;--acc-bg:#EEF2FF;
+ --fine:#D92D20;--fine-bg:#FEF3F2;--risk:#DC6803;--risk-bg:#FFFAEB;--ok:#079455;--ok-bg:#ECFDF3;
+ --mono:ui-monospace,"Cascadia Mono","JetBrains Mono",Consolas,"Liberation Mono",monospace;
+ --bg:#F7F5F0;--f:var(--sans);--m:var(--mono);--sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--paper);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.in{max-width:1160px;margin:0 auto;padding:0 24px}
+.testbar{background:#FEF0C7;color:#7A2E0E;text-align:center;font-size:13px;padding:7px 10px}
+section.scene{padding:0}.scene{display:none}.scene.on{display:block}
+/* top nav */
+.top{position:sticky;top:0;z-index:40;background:rgba(247,245,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{display:flex;align-items:center;gap:28px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none;letter-spacing:-.01em}
+.logo i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:var(--ink);color:#fff;font:700 12px var(--mono);position:relative}
+.logo i:after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:50%;background:#12B76A;border:2px solid var(--paper)}
+.nav{display:flex;gap:22px;font-size:15px;color:var(--ink2)}.nav a{text-decoration:none}.nav a:hover{color:var(--acc)}
+.top .btn{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:12px;background:var(--acc);color:#fff;font-weight:650;font-size:15px;text-decoration:none;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--acc2)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn.lt{background:#fff;color:var(--ink)}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+h1,h2,h3{letter-spacing:-.025em;margin:0}
+h2{font-size:42px;line-height:1.08;font-weight:800}
+.sub{font-size:18px;color:var(--mut);max-width:620px;margin-top:14px}
+section{padding:96px 0}
+.sh{margin-bottom:44px}.sh .eyebrow{margin-bottom:14px;display:block}
+/* HERO */
+.hero{padding:56px 0 80px}
+.hero .in{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:56px;line-height:1.02;font-weight:850}
+.hero h1 em{font-style:normal;color:var(--fine);white-space:nowrap}
+.hero .lead{font-size:19px;color:var(--ink2);margin:22px 0 30px;max-width:540px}
+.scan{display:flex;background:#fff;border-radius:16px;padding:6px;box-shadow:0 1px 0 var(--line),0 12px 32px -12px rgba(11,18,32,.18);max-width:540px;border:1.5px solid var(--ink)}
+.scan span{display:flex;align-items:center;padding:0 4px 0 14px;color:var(--soft);font:15px var(--mono)}
+.scan input{flex:1;min-width:0;border:0;outline:0;font:16px var(--sans);padding:0 8px;background:transparent}
+.scan .btn{height:50px}
+.fine-print{margin-top:14px;font-size:14px;color:var(--mut);display:flex;gap:18px;flex-wrap:wrap}
+.fine-print span:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#12B76A;margin-right:7px;vertical-align:1px}
+/* live scanner */
+.live{position:relative}
+.win{background:#fff;border-radius:16px;border:1.5px solid var(--ink);overflow:hidden;box-shadow:12px 12px 0 var(--ink)}
+.wbar{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-bottom:1.5px solid var(--ink);background:var(--paper)}
+.wbar i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink)}
+.wurl{flex:1;margin-left:6px;height:24px;border-radius:6px;background:#fff;border:1px solid var(--line);font:12px/22px var(--mono);padding:0 10px;color:var(--ink2);overflow:hidden;white-space:nowrap}
+.wurl b{font-weight:500;display:inline-block;overflow:hidden;vertical-align:top;white-space:nowrap;width:0;animation:type 12s steps(19) infinite}
+@keyframes type{0%{width:0}10%,100%{width:19ch}}
+.site{position:relative;height:250px;padding:16px;background:#fff}
+.sk{background:#EEF0F3;border-radius:6px}
+.s-nav{display:flex;gap:8px;align-items:center}.s-nav .sk{height:10px}
+.s-h{height:18px;width:70%;margin:22px 0 8px}.s-p{height:9px;width:55%}
+.s-form{position:absolute;left:16px;bottom:18px;width:52%;border:1px dashed #C9CED6;border-radius:10px;padding:12px;display:grid;gap:7px}
+.s-form .sk{height:14px}.s-form .b{height:20px;width:60%;background:#C9D4FF}
+.s-img{position:absolute;right:16px;top:58px;width:36%;height:120px;border-radius:10px;background:linear-gradient(135deg,#E8ECF5,#F4F6FA)}
+.beam{position:absolute;left:0;right:0;height:60px;top:-60px;background:linear-gradient(180deg,rgba(47,91,255,0),rgba(47,91,255,.14) 80%,rgba(47,91,255,.55) 100%);animation:beam 12s linear infinite}
+@keyframes beam{0%,8%{top:-60px}36%{top:250px}100%{top:250px}}
+.flag{position:absolute;display:flex;align-items:center;gap:6px;font:600 11px var(--sans);padding:5px 9px;border-radius:8px;background:var(--fine);color:#fff;box-shadow:0 6px 16px -6px rgba(217,45,32,.6);opacity:0;transform:translateY(4px) scale(.96);animation:pop 12s infinite}
+.flag:before{content:"";width:6px;height:6px;border-radius:50%;background:#fff}
+.flag.amb{background:var(--risk);box-shadow:0 6px 16px -6px rgba(220,104,3,.6)}
+.f1{left:30%;bottom:94px;animation-delay:0s}.f2{right:14px;top:16px;animation-delay:.9s}.f3{right:24px;bottom:30px;animation-delay:1.8s}
+@keyframes pop{0%,26%{opacity:0;transform:translateY(4px) scale(.96)}30%,92%{opacity:1;transform:none}97%,100%{opacity:0}}
+.ring1{position:absolute;left:16px;bottom:18px;width:52%;height:96px;border-radius:10px;box-shadow:0 0 0 2px var(--fine);opacity:0;animation:pop 12s infinite}
+.log{border-top:1.5px solid var(--ink);background:#0E1424;color:#C9D2E3;font:12px/1.75 var(--mono);padding:10px 14px;height:132px;overflow:hidden}
+.log div{display:grid;grid-template-columns:52px 1fr 34px;gap:10px;opacity:0;animation:ln 12s infinite}
+.log div span:first-child{color:#6B7891}
+.log .cc{text-align:center;border-radius:4px;font-weight:700;font-size:10.5px;line-height:18px;height:18px;margin-top:2px}
+.cc.us{background:#F04438;color:#fff}.cc.ru{background:#1F2A40;color:#8EA0C0}
+.log div:nth-child(1){animation-delay:-8.6s}.log div:nth-child(2){animation-delay:-8.2s}.log div:nth-child(3){animation-delay:-7.7s}
+.log div:nth-child(4){animation-delay:-7.1s}.log div:nth-child(5){animation-delay:-6.6s}.log div:nth-child(6){animation-delay:-6.1s}
+@keyframes ln{0%,74%{opacity:0}78%,96%{opacity:1}100%{opacity:0}}
+.total{position:absolute;left:-30px;top:-26px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:12px 16px;box-shadow:6px 6px 0 var(--ink);opacity:0;animation:pop 12s infinite;animation-delay:2.6s}
+.total small{display:block;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.total b{font-size:24px;color:var(--fine);letter-spacing:-.02em}
+/* stats band */
+.band{background:var(--ink);color:#fff;padding:72px 0}
+.band .cap{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.band h2{font-size:34px;max-width:640px}.band .cap p{color:#9AA4B5;font-size:14px;margin:0;max-width:300px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #273042}
+.stat{padding:26px 24px 6px 0;border-right:1px solid #273042;margin-right:24px}.stat:last-child{border:0;margin:0}
+.stat b{display:block;font-size:64px;line-height:1;font-weight:850;letter-spacing:-.04em}
+.stat b.r{color:#FF6B5E}.stat b.a{color:#FDB022}
+.stat span{display:block;margin-top:12px;color:#C9D0DB;font-size:15px}
+.stats.w .stat b{font-size:24px;line-height:1.15;letter-spacing:-.02em}
+/* fines ledger */
+.ledger{background:var(--card);border:1.5px solid var(--ink);border-radius:18px;overflow:hidden}
+.lrow{display:grid;grid-template-columns:72px 1fr 210px 150px;gap:20px;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line2)}
+.lrow:last-child{border:0}
+.lrow .no{font:600 13px var(--mono);color:var(--soft)}
+.lrow b{font-size:18px;display:block}.lrow p{margin:4px 0 0;color:var(--mut);font-size:14.5px}
+.lrow .art{font:13px var(--mono);color:var(--mut)}
+.lrow .sum{text-align:right;font-weight:800;font-size:22px;color:var(--fine);letter-spacing:-.02em;white-space:nowrap}
+.lrow .sum small{display:block;font:500 12px var(--sans);color:var(--soft);letter-spacing:0}
+.src{margin-top:14px;font-size:13px;color:var(--soft)}
+/* how */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1.5px solid var(--ink)}
+.step{padding:26px 28px 0 0}
+.step .n{font:700 13px var(--mono);color:var(--acc);display:flex;align-items:center;gap:10px}
+.step .n:after{content:"";flex:1;height:1px;background:var(--line)}
+.step h3{font-size:22px;margin:16px 0 8px}.step p{margin:0;color:var(--mut)}
+/* protocol */
+.proto-wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:center}
+.proto{position:relative;background:#FFFEFB;border:1px solid #DDD6C6;border-radius:4px;padding:34px 36px;box-shadow:0 1px 0 #E9E3D5,0 24px 50px -24px rgba(60,44,10,.35);transform:rotate(-.6deg);padding-bottom:84px}
+.proto:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(47,91,255,.05) 31px 32px);pointer-events:none}
+.ph{display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px;margin-bottom:6px}
+.ph b{font:700 13px var(--mono);letter-spacing:.06em}.ph span{font:12px var(--mono);color:var(--mut);text-align:right}
+.pl{display:grid;grid-template-columns:24px 1fr auto;gap:12px;padding:13px 0;border-bottom:1px dashed #D8D1C0;align-items:start}
+.pl .k{font:12px var(--mono);color:var(--soft);padding-top:2px}
+.pl b{font-size:15.5px;display:block}.pl code{display:block;margin-top:6px;font:12px var(--mono);color:var(--ink2);background:#F3F0E8;border-radius:4px;padding:5px 8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:330px}
+.pl .s{font:700 13px var(--sans);color:var(--fine);white-space:nowrap;padding-top:1px}.pl .s.a{color:var(--risk)}
+.stamp{position:absolute;right:30px;bottom:18px;transform:rotate(-12deg);border:3px solid var(--fine);color:var(--fine);border-radius:8px;padding:6px 14px;font:800 15px var(--mono);letter-spacing:.1em;opacity:.85;text-align:center;line-height:1.2;background:rgba(255,255,255,.4)}
+.stamp small{display:block;font-size:10px;letter-spacing:.06em;font-weight:600}
+.ticks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:16px}
+.ticks li{display:grid;grid-template-columns:28px 1fr;gap:12px}.ticks li i{font-style:normal;width:28px;height:28px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 12px var(--mono)}
+.ticks b{display:block}.ticks span{color:var(--mut);font-size:15px}
+/* who */
+.who{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:14px}
+.wt{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:6px;min-height:170px;transition:transform .15s,box-shadow .15s}
+.wt:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(11,18,32,.35)}
+.wt b{font-size:18px}.wt span{font-size:14.5px;color:var(--mut)}.wt em{font-style:normal;margin-top:auto;font-weight:650;font-size:14px;color:var(--acc)}
+.wt.big{grid-row:span 2;background:#E6F6F3;border-color:#BDE7DF}.wt.big b{font-size:24px}.wt.big em{color:#0E7C6E}
+.wt.big .ico{background:#fff;color:#0E9384;box-shadow:none}
+.wt.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.wt.dark span{color:#AEB7C3}.wt.dark em{color:#9DB8FF}
+.ico{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:12px;background:var(--paper);color:var(--ink);flex:0 0 46px;margin-bottom:8px}
+.ico svg{width:24px;height:24px}
+.wt.dark .ico{background:rgba(255,255,255,.08);color:#9DB8FF}
+/* prices */
+.prices{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;align-items:stretch}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.pc.main{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-10px);box-shadow:0 24px 40px -24px rgba(11,18,32,.6)}
+.pc .tag{align-self:flex-start;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:6px;background:var(--acc-bg);color:var(--acc)}
+.pc.main .tag{background:#FF6B5E;color:#fff}
+.pc h3{font-size:20px}.pc .pr{font-size:38px;font-weight:850;letter-spacing:-.03em}.pc .pr small{font-size:16px;font-weight:500;color:var(--mut)}
+.pc.main .pr small,.pc.main li{color:#C9D0DB}
+.pc ul{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:9px;font-size:15px;color:var(--ink2)}
+.pc li{display:grid;grid-template-columns:18px 1fr;gap:8px}.pc li:before{content:"—";color:var(--soft)}
+.pc .btn{margin-top:auto}
+.guar{margin-top:22px;display:flex;gap:16px;align-items:center;border:1.5px dashed #6CE9A6;background:var(--ok-bg);border-radius:14px;padding:16px 20px;color:#05603A}
+.guar .ico{background:#fff;color:var(--ok);margin:0;width:42px;height:42px;flex-basis:42px}
+/* faq */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+summary{cursor:pointer;font-weight:650;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font:400 22px/1 var(--mono);color:var(--acc)}
+details[open] summary:after{content:"−"}details p{margin:12px 0 0;color:var(--mut);font-size:15px}
+/* final cta */
+.cta{background:var(--acc);color:#fff;border-radius:24px;padding:56px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center}
+.cta h2{font-size:38px}.cta p{color:#D6E0FF;margin:10px 0 0}
+.cta .scan{border-color:#fff;box-shadow:none}
+footer{padding:40px 0 60px;color:var(--soft);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+
+/* ===== CLINIC THEME ===== */
+#s-clinic{--acc:#0E9384;--acc2:#0B766A;--acc-bg:#E6F6F3;--paper:#F3F8F7;--line:#DCE9E6;--line2:#E8F1EF;background:var(--paper)}
+#s-clinic .top{background:rgba(243,248,247,.92)}
+#s-clinic .hero h1 em{color:var(--acc)}
+#s-clinic .scan,#s-clinic .win,#s-clinic .ledger{border-color:#0F2E2A}
+#s-clinic .ch{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.card-lic{background:#fff;border-radius:20px;padding:26px;border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(14,147,132,.55)}
+.card-lic h4{margin:0 0 14px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.chk{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line2);font-size:15px}
+.chk:last-child{border:0}
+.chk i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px}
+.chk i.y{background:var(--ok-bg);color:var(--ok)}.chk i.n{background:var(--fine-bg);color:var(--fine)}.chk i.q{background:var(--risk-bg);color:var(--risk)}
+.chk small{font:12px var(--mono);color:var(--soft)}
+#s-clinic .band{background:#0F2E2A}#s-clinic .stat{border-color:#24504A}#s-clinic .stats{border-color:#24504A}
+#s-clinic .stat b.r{color:#FF8A7A}#s-clinic .stat b.t{color:#5FE0CB}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.spec div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.spec .ico{background:var(--acc-bg);color:var(--acc)}
+.spec b{display:block;font-size:17px;margin-bottom:4px}.spec span{font-size:14.5px;color:var(--mut)}
+.spec small{display:block;margin-top:10px;font:12px var(--mono);color:var(--soft)}
+#s-clinic .cta{background:#0F2E2A}
+
+/* ===== REPORT (protocol) ===== */
+#s-result,#s-scan{background:#EDEAE3}
+.rp{max-width:980px;margin:34px auto 80px;padding:0 20px}
+.rp .crumb{font-size:14px;color:var(--mut);margin-bottom:14px}
+.sheet{background:#FFFEFB;border:1px solid #DDD6C6;border-radius:6px;box-shadow:0 30px 60px -36px rgba(60,44,10,.45);padding:44px 48px;position:relative}
+.shead{display:grid;grid-template-columns:1fr auto;gap:20px;border-bottom:3px double var(--ink);padding-bottom:18px}
+.shead .t{font:700 13px var(--mono);letter-spacing:.1em}
+.shead h1{font-size:40px;margin:8px 0 6px;font-family:var(--mono);font-weight:700;letter-spacing:-.02em}
+.shead .m{font:13px var(--mono);color:var(--mut);line-height:1.8}
+.shead .acts{display:flex;gap:8px;align-items:start}.shead .acts .btn{height:38px;padding:0 14px;font-size:14px}
+.verdict{display:grid;grid-template-columns:150px 1fr 300px;gap:30px;align-items:center;padding:28px 0;border-bottom:1px solid var(--line)}
+.score{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--fine) 0 58%,#EFE9DC 0);display:grid;place-items:center}
+.score div{width:118px;height:118px;border-radius:50%;background:#FFFEFB;display:grid;place-items:center;text-align:center}
+.score b{font-size:46px;line-height:1;font-weight:850;letter-spacing:-.03em}.score span{font:12px var(--mono);color:var(--mut)}
+.verdict h2{font-size:28px;line-height:1.15}.verdict p{margin:10px 0 0;color:var(--mut)}
+.cnts{display:flex;gap:16px;margin-top:14px;font:13px var(--mono)}.cnts b{font-size:18px;margin-right:4px}
+.cnts .f{color:var(--fine)}.cnts .r{color:var(--risk)}.cnts .k{color:var(--ok)}
+.fbox{border:2px solid var(--fine);border-radius:12px;padding:18px;text-align:center;position:relative}
+.fbox small{display:block;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.fbox b{display:block;font-size:34px;color:var(--fine);letter-spacing:-.03em;margin:4px 0}
+.fbox span{font-size:13px;color:var(--mut)}
+.offer2{margin:26px 0 8px;background:var(--ink);color:#fff;border-radius:14px;padding:22px 26px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.offer2 b{font-size:19px}.offer2 span{display:block;color:#AEB7C3;font-size:14px;margin-top:4px}.offer2 .bb{display:flex;gap:10px}
+.offer2 .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+.tabs2{display:flex;gap:4px;margin:26px 0 0;border-bottom:1.5px solid var(--ink)}
+.tabs2 span{padding:10px 16px;font-weight:650;font-size:15px;border-radius:8px 8px 0 0;color:var(--mut)}
+.tabs2 span.on{background:var(--ink);color:#fff}.tabs2 em{font-style:normal;font:12px var(--mono);margin-left:6px;opacity:.7}
+.entry{display:grid;grid-template-columns:40px 1fr 170px;gap:18px;padding:22px 0;border-bottom:1px dashed #D8D1C0;align-items:start}
+.entry .k{font:13px var(--mono);color:var(--soft);padding-top:3px}
+.mark{display:inline-block;font:800 11px var(--mono);letter-spacing:.1em;padding:3px 8px;border:2px solid;border-radius:5px;transform:rotate(-2deg);margin-bottom:8px}
+.mark.f{color:var(--fine)}.mark.r{color:var(--risk)}.mark.c{color:var(--mut)}
+.entry h3{font-size:18.5px;letter-spacing:-.01em}.entry .wh{font:13px var(--mono);color:var(--mut);margin-top:4px}
+.entry .body{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:14px}
+.entry h4{margin:0 0 6px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.entry .body p{margin:0;font-size:15px;color:var(--ink2)}.entry ol{margin:0;padding-left:18px;font-size:15px;color:var(--ink2)}
+.ev{margin-top:10px;font:12.5px/1.6 var(--mono);background:#0E1424;color:#C9D2E3;border-radius:8px;padding:10px 12px;white-space:pre;overflow:auto}
+.ev .u{color:#FF8A7A}
+.entry .sum{text-align:right;font-weight:800;font-size:19px;color:var(--fine);white-space:nowrap}
+.entry .sum small{display:block;font:12px var(--mono);color:var(--soft);font-weight:400;margin-top:2px}
+.entry .sum.a{color:var(--risk)}
+.sign{display:flex;justify-content:space-between;gap:20px;margin-top:30px;font:12.5px var(--mono);color:var(--mut);align-items:end}
+.sign .st{transform:rotate(-8deg);border:3px solid var(--acc);color:var(--acc);border-radius:50%;width:118px;height:118px;display:grid;place-items:center;text-align:center;font:800 12px var(--mono);letter-spacing:.06em;opacity:.8;line-height:1.3}
+
+.cta .scan{min-width:420px}
+.hero .in>*,.proto-wrap>*,.entry>*,.entry .body>*,.pl>*,.verdict>*,.ch>*,.cta>*{min-width:0}
+.tabs2{overflow-x:auto}.tabs2 span{white-space:nowrap}
+#invModal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.im-back{position:absolute;inset:0;background:#0D1117AA}
+.im-box{position:relative;background:#fff;border-radius:14px;padding:22px 22px 18px;width:100%;max-width:460px;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px;box-shadow:0 20px 60px #0006}
+.im-hd{display:flex;justify-content:space-between;align-items:center}.im-hd h3{margin:0;font-size:20px}
+.im-x{border:0;background:none;font-size:26px;line-height:1;cursor:pointer;color:var(--mut)}
+.im-box label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mut)}.im-box label span{color:var(--soft)}
+.im-box input,.im-box select{font:15px var(--f);padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
+.im-note,.im-small{margin:0;font-size:13px;color:var(--mut)}.im-small{font-size:12px}
+.im-org{background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.5}.im-warn{color:var(--fine)}
+.im-err{color:var(--fine);font-size:13px}.im-err:empty{display:none}.im-manual{display:flex;flex-direction:column;gap:12px}.im-manual[hidden]{display:none}
+#s-invoice{background:#E9ECF0;min-height:100vh;padding:20px 12px 40px}
+.inv-bar{max-width:794px;margin:0 auto 12px;display:flex;justify-content:space-between}
+.inv-sheet{max-width:794px;margin:0 auto;background:#fff;padding:48px 44px;font:13px/1.4 Arial,sans-serif;color:#000;box-shadow:0 4px 24px #0002}
+.inv-sheet h1{font:bold 19px Arial,sans-serif;margin:24px 0 10px;padding-bottom:8px;border-bottom:2px solid #000}
+.inv-sheet table{width:100%;border-collapse:collapse}
+.inv-bank td{border:1px solid #000;padding:4px 6px;vertical-align:top}.inv-bank .cap{font-size:11px;margin-top:10px}
+.inv-parties td{padding:5px 6px 5px 0;vertical-align:top}.inv-parties td:first-child{width:110px}
+.inv-items{margin-top:12px}.inv-items th,.inv-items td{border:1px solid #000;padding:5px 6px}.inv-items th{font-weight:bold;text-align:center}
+.inv-items td:nth-child(n+3){text-align:right;white-space:nowrap}.inv-items td:first-child{text-align:center}
+.inv-total{width:auto!important;margin:8px 0 0 auto}.inv-total td{padding:2px 6px;font-weight:bold;text-align:right}
+.inv-cond{font-size:12px;border-bottom:2px solid #000;padding-bottom:12px}
+.inv-sign{display:flex;align-items:flex-end;gap:12px;margin-top:28px}.inv-sign i{flex:0 0 180px;border-bottom:1px solid #000;height:18px}
+@media (max-width:620px){#s-invoice{padding:12px 6px 30px}.inv-sheet{padding:18px 12px;font-size:11px}.inv-sheet h1{font-size:15px}.inv-bank td{word-break:break-all}.inv-items th,.inv-items td{padding:3px}.inv-parties td:first-child{width:76px}}
+@media print{body *{visibility:hidden}#s-invoice,#s-invoice *{visibility:visible}#s-invoice{position:absolute;left:0;top:0;width:100%;padding:0;background:#fff}.inv-bar{display:none}.inv-sheet{box-shadow:none;padding:0;max-width:none}@page{size:A4;margin:14mm}}
+
+.formerr{color:var(--fine);font-size:14px;margin-top:10px}.formerr:empty{display:none}.cta .formerr{color:#FFD8D3}
+.crumb a{color:inherit}
+.top.rt .in{justify-content:space-between}
+.scg{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}.scg>*{min-width:0}
+.prog .ph{display:flex;justify-content:space-between;align-items:baseline}.prog .ph b{font-size:18px}.prog .ph span{font:600 14px var(--mono)}
+.bar{height:8px;background:#EFE9DC;border-radius:5px;margin:12px 0 8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);border-radius:5px;transition:width .4s}
+.meta{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:12px}
+.stl .st{display:flex;gap:12px;align-items:center;padding:9px 0;border-top:1px dashed #D8D1C0;font-size:15px}.stl .st.q{color:var(--soft)}
+.stl .ic{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;flex:0 0 20px}
+.stl .ic.d{background:var(--ok);border-color:var(--ok);color:#fff}.stl .ic.w{border-color:var(--acc);border-right-color:transparent;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.slive .lh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.slive .lh span{font-size:13px;color:var(--mut)}
+.slog{background:#0E1424;color:#C9D2E3;border-radius:10px;font:12px/1.7 var(--mono);padding:10px 12px;max-height:420px;overflow:auto}
+.slog div{display:grid;grid-template-columns:52px 1fr 34px;gap:8px}.slog div span:first-child{color:#6B7891}.slog .h{word-break:break-all}
+.slog .empty{display:block;color:#6B7891}
+.cc{text-align:center;border-radius:4px;font:700 10.5px/18px var(--mono);height:18px;padding:0 4px;background:#1F2A40;color:#8EA0C0}
+.cc.us{background:#F04438;color:#fff}.cc.ru{background:#1F2A40;color:#8EA0C0}
+.errbox{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--fine-bg);color:var(--fine);font-size:14px}.errbox .btn{margin-top:10px}
+.mark.k{color:var(--ok)}
+.entry .hd{cursor:pointer}.entry.min .hd{cursor:default}.entry .body[hidden]{display:none}
+.entry .sum.k{color:var(--ok)}.entry .sum.c{color:var(--mut)}
+.reqt{width:100%;border-collapse:collapse;font:12.5px var(--mono)}.reqt td{padding:7px 10px;border-bottom:1px dashed #D8D1C0;white-space:nowrap}
+.reqt td.h{white-space:normal;word-break:break-all}.reqt tr.ext td{background:#FFF8EC}
+.reqt .cc{display:inline-block}
+.tbox{overflow-x:auto;margin-top:14px}
+.shotimg{display:block;width:100%;border:1px solid var(--line);border-radius:8px;margin-top:14px}
+.note{font-size:13px;color:var(--mut)}
+.lock{margin-top:22px;border:1.5px dashed var(--ink);border-radius:12px;padding:18px 20px;display:flex;gap:18px;align-items:center;justify-content:space-between}
+.lock b{display:block}.lock span{font-size:14px;color:var(--mut)}
+.sticky{display:none}
+.fbox.k{border-color:var(--ok)}.fbox.k b{color:var(--ok)}.fbox.r{border-color:var(--risk)}.fbox.r b{color:var(--risk)}
+@media (max-width:980px){.scg{grid-template-columns:1fr}.lock{flex-direction:column;align-items:start}
+ .sticky{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1.5px solid var(--ink);padding:10px 16px;gap:12px;align-items:center;justify-content:space-between}
+ .sticky b{display:block;color:var(--fine);font-size:17px}.sticky div{font-size:12px;color:var(--mut)}.sticky .btn{height:42px}
+ #s-result .rp{padding-bottom:70px}}
+@media print{.top,.testbar,.shead .acts,.offer2,.tabs2,.sticky,.lock,.crumb{display:none!important}.entry .body[hidden]{display:grid!important}
+ body,#s-result{background:#fff}.sheet{box-shadow:none;border:0;padding:0}}
+/* responsive */
+@media (max-width:980px){
+ .hero .in,#s-clinic .ch,.proto-wrap{grid-template-columns:1fr;gap:44px}
+ .hero h1{font-size:42px}h2{font-size:32px}
+ .stats{grid-template-columns:1fr 1fr}.stat{border:0;margin:0;padding-right:10px}.stat b{font-size:48px}
+ .band .cap{flex-direction:column;align-items:start}
+ .lrow{grid-template-columns:1fr auto;gap:6px 14px}.lrow .no,.lrow .art{display:none}
+ .how,.who,.prices,.faq,.spec{grid-template-columns:1fr}.wt.big{grid-row:auto}.pc.main{transform:none}
+ .cta{grid-template-columns:1fr;padding:32px}
+ .nav{display:none}
+ .total{left:-8px}
+ .verdict{grid-template-columns:1fr;justify-items:start}
+ .entry{grid-template-columns:1fr}.entry .k{display:none}.entry .sum{text-align:left}.entry .body{grid-template-columns:1fr}
+ .offer2{grid-template-columns:1fr}
+ .cta .scan{min-width:0}
+ .sheet{padding:26px 20px}.shead{grid-template-columns:1fr}.shead h1{font-size:28px}
+}
+@media (max-width:560px){
+ .in{padding:0 18px}section{padding:64px 0}
+ .hero{padding:32px 0 64px}.hero h1{font-size:34px}.hero .lead{font-size:17px}
+ .scan{flex-wrap:wrap}.scan span{display:none}.scan input{height:48px;padding:0 10px}.scan .btn{width:100%}
+ .win{box-shadow:6px 6px 0 var(--ink)}.site{height:220px}.log{height:120px;font-size:11px}
+ .top .btn{height:40px;padding:0 14px;font-size:14px}
+ .stat b{font-size:40px}.stats.w .stat b{font-size:20px}.stat span{font-size:13.5px}
+ .proto{padding:24px 18px}.pl code{max-width:200px}.stamp{right:12px;bottom:12px;font-size:12px}
+ .offer2 .bb{flex-direction:column}
+ .pl{grid-template-columns:18px 1fr}.pl .s{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.flag,.ring1,.log div,.total{opacity:1;transform:none}.wurl b{width:19ch}.beam{display:none}}
+</style>
+</head>
+<body>
+<div class="testbar">Тестовая версия сервиса</div>
+
+<section class="scene" id="s-home">
+<header class="top"><div class="in">
+ <a class="logo" href="#home"><i>152</i>Сайт152</a>
+ <nav class="nav"><a href="#h-fines">За что штрафуют</a><a href="#h-how">Как проверяем</a><a href="#h-who">Для кого</a><a href="#h-prices">Цены</a><a href="#h-faq">Вопросы</a></nav>
+ <a class="btn" href="#check">Проверить сайт</a>
+</div></header>
+
+<section class="hero"><div class="in">
+ <div>
+  <span class="eyebrow">Проверка по 152-ФЗ за 30 секунд</span>
+  <h1 style="margin-top:16px">Узнайте, за что ваш сайт могут оштрафовать <em>до 700 000 ₽</em></h1>
+  <p class="lead">Открываем сайт глазами проверяющего: формы, согласия, cookie, счётчики и иностранные сервисы. Показываем, что нарушено, сколько это стоит и как исправить.</p>
+  <form class="scan"><span>https://</span><input name="url" placeholder="адрес вашего сайта" aria-label="адрес сайта" autocomplete="url" inputmode="url" spellcheck="false"><button class="btn">Проверить бесплатно</button></form><div class="formerr"></div>
+  <div class="fine-print"><span>без регистрации</span><span>отчёт сразу</span><span>ссылкой можно поделиться</span></div>
+ </div>
+ <div class="live">
+  <div class="win">
+   <div class="wbar"><i></i><i></i><i></i><div class="wurl"><b>stroy-company.demo</b></div></div>
+   <div class="site">
+    <div class="s-nav"><div class="sk" style="width:60px;height:14px;background:#D9DEE7"></div><div class="sk" style="width:40px"></div><div class="sk" style="width:46px"></div><div class="sk" style="width:38px"></div></div>
+    <div class="sk s-h"></div><div class="sk s-p"></div>
+    <div class="s-img"></div>
+    <div class="s-form"><div class="sk"></div><div class="sk"></div><div class="sk b"></div></div>
+    <div class="ring1"></div>
+    <div class="beam"></div>
+    <div class="flag f1">Форма без согласия</div>
+    <div class="flag f2">Google Analytics → США</div>
+    <div class="flag amb f3">Метрика до согласия</div>
+   </div>
+   <div class="log">
+    <div><span>0.31 с</span><span>stroy-company.demo/</span><span class="cc ru">RU</span></div>
+    <div><span>0.48 с</span><span>fonts.googleapis.com/css2</span><span class="cc us">US</span></div>
+    <div><span>0.62 с</span><span>mc.yandex.ru/metrika/tag.js</span><span class="cc ru">RU</span></div>
+    <div><span>0.90 с</span><span>www.googletagmanager.com/gtag/js</span><span class="cc us">US</span></div>
+    <div><span>1.12 с</span><span>www.google-analytics.com/g/collect</span><span class="cc us">US</span></div>
+    <div><span>1.40 с</span><span>cdn.jsdelivr.net/npm/swiper</span><span class="cc us">US</span></div>
+   </div>
+  </div>
+  <div class="total"><small>Возможный штраф</small><b>до 1 000 000 ₽</b></div>
+ </div>
+</div></section>
+
+<div class="band"><div class="in">
+ <div class="cap"><h2>Что чаще всего находим на сайтах</h2><p>Ошибки, которые встречаются почти везде — и почти всегда незаметны владельцу.</p></div>
+ <div class="stats w">
+  <div class="stat"><b class="r">Метрика до согласия</b><span>Счётчик записывает посетителя сразу, ещё до кнопки «Принять».</span></div>
+  <div class="stat"><b class="r">Запросы за рубеж</b><span>Шрифты, капча и виджеты обращаются к зарубежным серверам до согласия.</span></div>
+  <div class="stat"><b class="a">Согласие надписью</b><span>«Нажимая кнопку, вы соглашаетесь…» вместо галочки, которую ставит сам посетитель.</span></div>
+  <div class="stat"><b class="a">Политика без cookie</b><span>Документ есть, но в нём ни слова о счётчиках и cookie.</span></div>
+ </div>
+</div></div>
+
+<section id="h-fines"><div class="in">
+ <div class="sh"><span class="eyebrow">За что штрафуют</span><h2>Четыре ошибки, которые<br>стоят дороже всего</h2></div>
+ <div class="ledger">
+  <div class="lrow"><span class="no">01</span><div><b>Форма заявки без согласия</b><p>Имя и телефон собираются, а галочки «Согласен на обработку данных» нет или она стоит заранее.</p></div><span class="art">ст. 13.11 ч. 2 КоАП</span><div class="sum">до 700 000 ₽<small>для организации</small></div></div>
+  <div class="lrow"><span class="no">02</span><div><b>Счётчики без уведомления о cookie</b><p>Метрика и другие счётчики записывают действия посетителя, а он об этом не знает.</p></div><span class="art">ст. 13.11 ч. 1 КоАП</span><div class="sum">до 300 000 ₽<small>для организации</small></div></div>
+  <div class="lrow"><span class="no">03</span><div><b>Данные уходят за рубеж</b><p>Google Analytics, Tag Manager, пиксели соцсетей получают данные до согласия посетителя.</p></div><span class="art">ст. 13.11 ч. 1 КоАП</span><div class="sum">до 300 000 ₽<small>для организации</small></div></div>
+  <div class="lrow"><span class="no">04</span><div><b>Нет политики обработки данных</b><p>Сайт собирает данные, но не публикует, как и зачем их обрабатывает.</p></div><span class="art">ст. 13.11 ч. 3 КоАП</span><div class="sum">до 60 000 ₽<small>для организации</small></div></div>
+ </div>
+ <div class="src">Суммы — верхние границы для организаций по ст. 13.11 КоАП РФ в действующей редакции.</div>
+</div></section>
+
+<section id="h-how" style="padding-top:0"><div class="in">
+ <div class="sh"><span class="eyebrow">Как проверяем</span><h2>Как настоящий посетитель —<br>только внимательнее</h2></div>
+ <div class="how">
+  <div class="step"><div class="n">01</div><h3>Открываем сайт</h3><p>В настоящем браузере, как его видит посетитель, и записываем каждый запрос до нажатия «Принять».</p></div>
+  <div class="step"><div class="n">02</div><h3>Читаем всё, что видно снаружи</h3><p>Формы, галочки, политику, согласие, баннер cookie, реквизиты, адреса серверов.</p></div>
+  <div class="step"><div class="n">03</div><h3>Выдаём протокол</h3><p>Каждое нарушение — со статьёй, суммой, доказательством и пошаговой инструкцией.</p></div>
+ </div>
+</div></section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="in proto-wrap">
+ <div>
+  <span class="eyebrow">Что вы получите</span>
+  <h2 style="margin-top:14px">Протокол, который можно отдать разработчику</h2>
+  <ul class="ticks">
+   <li><i>01</i><div><b>Где именно нарушение</b><span>Страница, форма, запрос — с фрагментом кода.</span></div></li>
+   <li><i>02</i><div><b>Сколько это может стоить</b><span>Статья и верхняя граница штрафа — видно, что исправлять первым.</span></div></li>
+   <li><i>03</i><div><b>Что сделать</b><span>Пошагово: что поменять, что убрать, какой документ разместить.</span></div></li>
+  </ul>
+ </div>
+ <div class="proto">
+  <div class="ph"><b>ПРОТОКОЛ № 152-0417</b><span>stroy-company.demo<br>11.12.2026 14:05 МСК</span></div>
+  <div class="pl"><span class="k">1.</span><div><b>Форма заявки без согласия</b><code>&lt;form id="callback"&gt; name, phone — checkbox: нет</code></div><span class="s">до 700 тыс. ₽</span></div>
+  <div class="pl"><span class="k">2.</span><div><b>Google Analytics до согласия</b><code>1.12 с  GET www.google-analytics.com/g/collect  US</code></div><span class="s">до 300 тыс. ₽</span></div>
+  <div class="pl"><span class="k">3.</span><div><b>Метрика с Вебвизором до согласия</b><code>0.62 с  GET mc.yandex.ru/metrika/tag.js  RU</code></div><span class="s a">риск</span></div>
+  <div class="pl"><span class="k">4.</span><div><b>Шрифты Google</b><code>0.48 с  GET fonts.googleapis.com/css2  US</code></div><span class="s a">риск</span></div>
+  <div class="stamp">НАРУШЕНИЯ<small>ВЫЯВЛЕНЫ</small></div>
+ </div>
+</div></section>
+
+<section id="h-who"><div class="in">
+ <div class="sh"><span class="eyebrow">Для кого</span><h2>Подходит любому сайту,<br>который собирает заявки</h2></div>
+ <div class="who">
+  <a class="wt big" href="#clinics"><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3H4v5a5 5 0 0 0 10 0V3h-1"/><path d="M9 13v2a5 5 0 0 0 10 0v-2"/><circle cx="19" cy="11" r="2"/></svg></i><b>Клиники и стоматологии</b><span>Кроме 152-ФЗ — требования к сайтам медицинских организаций: лицензия, врачи, цены, данные о здоровье.</span><em>Страница для клиник →</em></a>
+  <a class="wt" href="#check"><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></i><b>Салоны и спа</b><span>Онлайн-запись и виджеты записи</span><em>Проверить →</em></a>
+  <a class="wt" href="#check"><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5"/><path d="M22 9v6"/></svg></i><b>Автошколы и обучение</b><span>Данные учеников и родителей</span><em>Проверить →</em></a>
+  <a class="wt" href="#check"><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.8l2-8H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></i><b>Интернет-магазины</b><span>Кабинет, оплата, доставка</span><em>Проверить →</em></a>
+  <a class="wt dark" href="https://sc-web.ru/#zayavka" target="_blank" rel="noopener"><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg></i><b>Веб-студии</b><span>Проверяйте сайты клиентов и продавайте исправление</span><em>Партнёрам →</em></a>
+ </div>
+</div></section>
+
+<section id="h-prices" style="padding-top:0"><div class="in">
+ <div class="sh"><span class="eyebrow">Цены</span><h2>Проверка бесплатно.<br>Исправление — под ключ.</h2></div>
+ <div class="prices">
+  <div class="pc"><span class="tag">Сразу</span><h3>Бесплатная проверка</h3><div class="pr">0 ₽</div><ul><li>главная, контакты, политика</li><li>штрафы и риски с суммами</li><li>ссылка на отчёт</li></ul><a class="btn ghost" href="#check">Проверить сайт</a></div>
+  <div class="pc main"><span class="tag">Рекомендуем</span><h3>Исправим всё из отчёта</h3><div class="pr">от 15 000 ₽</div><ul><li>формы, cookie, счётчики, иностранные сервисы</li><li>тексты документов — вместе с юристом</li><li>3–5 рабочих дней, повторная проверка</li><li>договор и акт</li></ul><a class="btn" href="https://sc-web.ru/#zayavka" target="_blank" rel="noopener">Заказать исправление</a></div>
+  <div class="pc"><span class="tag">Подробно</span><h3>Полный отчёт</h3><div class="pr">2 900 ₽</div><ul><li>все страницы и формы сайта</li><li>инструкция для разработчика</li><li>PDF для руководителя</li></ul><a class="btn ghost" href="#" data-inv="report">Счёт по ИНН</a></div>
+ </div>
+ <div class="guar"><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.4 8.2-8 9-4.6-.8-8-4-8-9V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg></i><div><b>Гарантия.</b> Если после нашего исправления проверка найдёт нарушение со штрафом — исправим бесплатно.</div></div>
+</div></section>
+
+<section id="h-faq" style="padding-top:0"><div class="in">
+ <div class="sh"><span class="eyebrow">Вопросы</span><h2>Коротко о главном</h2></div>
+ <div class="faq">
+  <details open><summary>Это юридическое заключение?</summary><p>Нет. Это техническая проверка того, что видно снаружи. Тексты документов при исправлении готовим вместе с юристом.</p></details>
+  <details><summary>Что проверка не видит?</summary><p>Внутренние процессы: уведомление в Роскомнадзор, договоры с подрядчиками, где хранятся заявки. Мы подскажем, что проверить самим.</p></details>
+  <details><summary>Сайт на Тильде или конструкторе — подойдёт?</summary><p>Да. Проверка открывает сайт как обычный браузер, движок не важен.</p></details>
+  <details><summary>Как оплатить исправление?</summary><p>По счёту на организацию или ИП. Счёт формируется по ИНН за минуту, договор и акт — после работ.</p></details>
+ </div>
+</div></section>
+
+<section style="padding-top:0"><div class="in">
+ <div class="cta"><div><h2>Проверьте свой сайт сейчас</h2><p>Тридцать секунд — и вы знаете, есть ли за что штрафовать.</p></div>
+ <form class="scan"><input name="url" placeholder="адрес сайта" aria-label="адрес сайта" autocomplete="url" inputmode="url" spellcheck="false"><button class="btn">Проверить</button></form><div class="formerr"></div></div>
+</div></section>
+<footer><div class="in"><span>Сайт152 · тестовая версия</span><span>Не является юридическим заключением</span></div></footer>
+</section>
+
+<section class="scene" id="s-clinic">
+<header class="top"><div class="in">
+ <a class="logo" href="#home"><i>152</i>Сайт152</a>
+ <nav class="nav"><a href="#c-spec">Что проверяем</a><a href="#c-fines">Штрафы</a><a href="#c-prices">Цены</a></nav>
+ <a class="btn" href="#check">Проверить сайт клиники</a>
+</div></header>
+<section class="hero"><div class="in ch">
+ <div>
+  <span class="eyebrow">Для частных клиник и стоматологий</span>
+  <h1 style="margin-top:16px">Сайт клиники — <em>без претензий</em> к данным пациентов</h1>
+  <p class="lead">Проверим сайт по 152-ФЗ и по правилам платных медицинских услуг: согласия, данные о здоровье, лицензия, врачи, цены. Спокойно, по пунктам, с инструкцией для разработчика.</p>
+  <form class="scan"><span>https://</span><input name="url" placeholder="адрес сайта клиники" aria-label="адрес сайта клиники" autocomplete="url" inputmode="url" spellcheck="false"><button class="btn">Проверить бесплатно</button></form><div class="formerr"></div>
+  <div class="fine-print"><span>30 секунд</span><span>отчёт — только по вашей ссылке</span></div>
+ </div>
+ <div class="card-lic">
+  <h4>zdorovie-demo.ru · пример</h4>
+  <div class="chk"><i class="y">✓</i><div>Лицензия на сайте</div><small>ПП 659 п. 16</small></div>
+  <div class="chk"><i class="y">✓</i><div>Цены на платные услуги</div><small>п. 17 «а»</small></div>
+  <div class="chk"><i class="n">!</i><div>У врачей нет образования и квалификации</div><small>323-ФЗ ст. 79</small></div>
+  <div class="chk"><i class="n">!</i><div>Форма записи без согласия</div><small>152-ФЗ ст. 9</small></div>
+  <div class="chk"><i class="q">?</i><div>В форме просят описать жалобы</div><small>152-ФЗ ст. 10</small></div>
+  <div class="chk"><i class="q">?</i><div>Нет ссылок на клинические рекомендации</div><small>п. 17 «в»</small></div>
+ </div>
+</div></section>
+<div class="band"><div class="in">
+ <div class="cap"><h2>Что чаще всего находим на сайтах клиник</h2><p>Требования к медицинским сайтам строже, а ошибки — типовые.</p></div>
+ <div class="stats w">
+  <div class="stat"><b class="r">Форма записи без согласия</b><span>Имя и телефон уходят без галочки согласия.</span></div>
+  <div class="stat"><b class="r">Жалобы в форме записи</b><span>Сведения о здоровье — особая категория данных.</span></div>
+  <div class="stat"><b class="t">Врачи без образования</b><span>Есть фото и специальность, но нет образования и квалификации.</span></div>
+  <div class="stat"><b class="t">Нет клинических рекомендаций</b><span>Ссылок на стандарты и рубрикатор Минздрава нет.</span></div>
+ </div>
+</div></div>
+<section id="c-spec"><div class="in">
+ <div class="sh"><span class="eyebrow">Только для медицины</span><h2>Что проверяем у сайтов клиник<br>дополнительно</h2></div>
+ <div class="spec">
+  <div><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M8 11h2l1-2 2 4 1-2h2"/></svg></i><b>Данные о здоровье</b><span>Жалобы и симптомы в форме записи — особая категория данных.</span><small>152-ФЗ, ст. 10</small></div>
+  <div><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7"/><path d="M14 3l5 5h-5z"/><circle cx="17" cy="16" r="3"/><path d="M15.5 18.5 15 22l2-1 2 1-.5-3.5"/><path d="M8 9h3M8 13h4"/></svg></i><b>Лицензия</b><span>Номер, дата и орган, выдавший лицензию.</span><small>ПП РФ № 659, п. 16, 18</small></div>
+  <div><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M12 14v4M10 16h4"/></svg></i><b>Сведения о врачах</b><span>Образование и квалификация каждого врача.</span><small>323-ФЗ, ст. 79</small></div>
+  <div><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></i><b>Цены</b><span>Перечень платных услуг с ценами в рублях.</span><small>ПП РФ № 659, п. 17 «а»</small></div>
+  <div><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13v2"/><path d="M11.5 7v6M8.5 10h6"/></svg></i><b>Клинические рекомендации</b><span>Ссылки на стандарты и рубрикатор Минздрава.</span><small>ПП РФ № 659, п. 17 «в»</small></div>
+  <div><i class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M8 13h8M8 17h5"/></svg></i><b>Образец договора</b><span>Договор на платные медицинские услуги.</span><small>ПП РФ № 659, п. 17 «е»</small></div>
+ </div>
+</div></section>
+<section id="c-prices" style="padding-top:0"><div class="in">
+ <div class="cta"><div><h2>Проверьте сайт клиники</h2><p>Бесплатно. Исправим всё из отчёта за 3–5 дней — от 15 000 ₽, с гарантией.</p></div>
+ <form class="scan"><input name="url" placeholder="адрес сайта клиники" aria-label="адрес сайта клиники" autocomplete="url" inputmode="url" spellcheck="false"><button class="btn">Проверить</button></form><div class="formerr"></div></div>
+</div></section>
+<footer><div class="in"><span>Сайт152 — проверка сайтов клиник</span><span>Не является юридическим заключением</span></div></footer>
+</section>
+
+<section class="scene" id="s-scan">
+<header class="top rt"><div class="in"><a class="logo" href="#home"><i>152</i>Сайт152</a><a class="btn" href="#check">Проверить другой сайт</a></div></header>
+<div class="rp">
+ <div class="crumb"><a href="#home">Проверка</a> → <span id="scHost"></span></div>
+ <div class="sheet">
+  <div class="shead"><div><div class="t">ИДЁТ ПРОВЕРКА</div><h1 id="scTitle"></h1></div><div><span class="mark c" id="scPill">ИДЁТ ПРОВЕРКА</span></div></div>
+  <div class="scg">
+   <div class="prog">
+    <div class="ph"><b id="scLabel">В очереди</b><span id="scPct">0 %</span></div>
+    <div class="bar"><i id="scBar" style="width:3%"></i></div>
+    <div class="meta"><span id="scStep">Шаг 0 из 6</span><span id="scNote">обычно 20–40 секунд</span></div>
+    <div class="stl" id="scSteps"></div>
+    <div id="scErr" class="errbox" hidden></div>
+   </div>
+   <div class="slive">
+    <div class="lh"><b>Запросы до согласия</b><span>страна сервера</span></div>
+    <div class="slog" id="scLog"><div class="empty">появятся, когда сайт откроется</div></div>
+   </div>
+  </div>
+ </div>
+</div>
+</section>
+<section class="scene" id="s-result"></section>
+<section class="scene" id="s-invoice"></section>
+<script src="invoice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
