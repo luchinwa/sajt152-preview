@@ -181,9 +181,9 @@
     OWNER = r.owner || null; SHOTS = r.shots || {}; MAINSHOT = r.shot || ''; PLATFORM = r.platform || '';
     var total = 0, top = null, topFn = null, nFine = 0;
     problems.forEach(function (f) { var fn = fineOf(f); if (fn) { nFine++; if (fn.max > total) { total = fn.max; top = f; topFn = fn; } } });
-    var pct = Math.max(0, Math.min(100, 100 - r.score));
-    var col = c.fine ? 'var(--fine)' : (c.risk ? 'var(--risk)' : 'var(--ok)');
-    var ring = 'conic-gradient(' + col + ' 0 ' + (c.fine || c.risk ? pct : 100) + '%,#EFE9DC 0)';
+    // ring reads like the number: green arc = score, the rest red when there are fines or risks
+    var scoreP = Math.max(0, Math.min(100, r.score));
+    var ring = 'conic-gradient(var(--ok) 0 ' + scoreP + '%,' + (c.fine || c.risk ? 'var(--fine)' : '#E2DCCF') + ' 0)';
     var head = c.fine ? (c.fine + ' ' + plural(c.fine, 'нарушение', 'нарушения', 'нарушений') + ' со штрафом' + (c.risk ? ' и ' + c.risk + ' ' + plural(c.risk, 'риск', 'риска', 'рисков') : ''))
       : (c.risk ? 'Прямых нарушений не видно, но есть риски' : 'Серьёзных проблем не нашли');
     var lead = top ? 'Самое дорогое — «' + top.title + '». Его стоит исправить первым.'
