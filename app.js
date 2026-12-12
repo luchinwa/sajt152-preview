@@ -4,11 +4,20 @@
   var STEPS = ['Открываем сайт', 'Записываем запросы до согласия', 'Ищем формы', 'Читаем политику и документы', 'Контакты и реквизиты', 'Собираем отчёт'];
   var LV = {fine: ['f', 'ШТРАФ'], risk: ['r', 'РИСК'], check: ['c', 'ПРОВЕРЬТЕ'], ok: ['k', 'ОК'], na: ['c', 'НЕТ ДАННЫХ']};
   // fines for organisations, art. 13.11 of the Code of Administrative Offences (current edition)
+  // upper limits by owner status: ul = organisation, small = micro/small business (art. 4.1.2), ip = sole trader; pending lawyer review
   var FINES = [
-    {re: /^Формы без согласия|^Галочка согласия стоит заранее/, part: 'ч. 2', max: 700000, txt: 'до 700 000 ₽'},
-    {re: /^Нет политики/, part: 'ч. 3', max: 60000, txt: 'до 60 000 ₽'},
-    {re: /уведомления о cookie нет|данные уходят за рубеж/, part: 'ч. 1', max: 300000, txt: 'до 300 000 ₽'}
+    {re: /^Формы без согласия|^Галочка согласия стоит заранее/, part: 'ч. 2', sums: {ul: 700000, small: 350000, ip: 300000}},
+    {re: /^Нет политики/, part: 'ч. 3', sums: {ul: 60000, small: 20000, ip: 20000}},
+    {re: /уведомления о cookie нет|данные уходят за рубеж/, part: 'ч. 1', sums: {ul: 300000, small: 150000, ip: 100000}}
   ];
+  var TIER_NAME = {ul: 'для организации', small: 'для малого предприятия', ip: 'для ИП'};
+  var OWNER = null;
+  function tierOf(o) {
+    if (!o) return 'ul';
+    if (o.kind === 'ИП') return 'ip';
+    if (o.msp === 'микро' || o.msp === 'малое') return 'small';
+    return 'ul';
+  }
   var timer = null, kicked = 0;
 
   function $(id) { return document.getElementById(id); }
@@ -16,7 +25,10 @@
   function money(n) { return n.toLocaleString('ru-RU').replace(/\s/g, ' ') + ' ₽'; }
   function fineOf(f) {
     if (f.level !== 'fine') return null;
-    for (var i = 0; i < FINES.length; i++) if (FINES[i].re.test(f.title)) return FINES[i];
+    for (var i = 0; i < FINES.length; i++) if (FINES[i].re.test(f.title)) {
+      var tr = tierOf(OWNER), mx = FINES[i].sums[tr];
+      return {part: FINES[i].part, max: mx, txt: 'до ' + money(mx), tier: TIER_NAME[tr]};
+    }
     return null;
   }
   function plural(n, a, b, c) { var m = n % 100, k = n % 10; return m > 10 && m < 20 ? c : (k === 1 ? a : (k > 1 && k < 5 ? b : c)); }
@@ -117,21 +129,46 @@
   }
 
   var MARK = {fine: ['f', 'ШТРАФ'], risk: ['r', 'РИСК'], check: ['c', 'ПРОВЕРЬТЕ'], ok: ['k', 'В ПОРЯДКЕ'], na: ['c', 'НЕТ ДАННЫХ']};
+  var SHOTS = {}, MAINSHOT = '', PLATFORM = '';
+  var SHOT_CAP = {main: 'Первый экран до согласия', banner: 'Уведомление о cookie', form: 'Форма без галочки согласия', form_ck: 'Форма с галочкой', accept: 'После «Принять»', decline: 'После «Отказаться»'};
+  function shotHtml(f) {
+    if (!f.shot) return '';
+    var src = f.shot === 'main' ? MAINSHOT : SHOTS[f.shot];
+    if (!src) return '';
+    return '<h4 style="margin-top:14px">Снимок</h4><figure class="fshot"><img loading="lazy" alt="' + esc(SHOT_CAP[f.shot] || 'Снимок') + '" src="' + esc(src) + '"><figcaption>' + esc(SHOT_CAP[f.shot] || '') + '</figcaption></figure>';
+  }
+  function fixHtml(f) {
+    var x = f.fix;
+    if (!x || (!x.code && !(x.steps && x.steps.length))) return '';
+    var plat = x.platform ? ' · ' + esc(x.platform) : '';
+    var h = '<div class="fix"><h4>Как исправить' + plat + '</h4>';
+    if (x.steps && x.steps.length) h += '<ol>' + x.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol>';
+    if (x.code) h += '<div class="codebox"><button type="button" class="copy">Скопировать код</button><pre><code>' + esc(x.code) + '</code></pre></div>';
+    if (x.check) h += '<p class="chk2"><b>Как проверить себя:</b> ' + esc(x.check) + '</p>';
+    if (x.src) h += '<p class="src2">Источник: <a href="' + esc(x.src) + '" target="_blank" rel="noopener">справка платформы</a></p>';
+    return h + '</div>';
+  }
   function entry(f, n, open) {
     var m = MARK[f.level] || MARK.check, fn = fineOf(f), body = '';
-    if (f.why || (f.do && f.do.length) || f.evidence) {
+    if (f.why || (f.do && f.do.length) || f.evidence || f.shot || f.fix) {
       body = '<div class="body"' + (open ? '' : ' hidden') + '><div>' +
         (f.why ? '<h4>Что не так</h4><p>' + esc(f.why) + '</p>' : '') +
         (f.evidence ? '<h4' + (f.why ? ' style="margin-top:12px"' : '') + '>Доказательство</h4><div class="ev">' + esc(f.evidence) + '</div>' : '') +
-        '</div><div>' + (f.do && f.do.length ? '<h4>Что сделать</h4><ol>' + f.do.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol>' : '') + '</div></div>';
+        shotHtml(f) + '</div><div>' + (f.do && f.do.length ? '<h4>Что сделать</h4><ol>' + f.do.map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ol>' : '') + '</div>' + fixHtml(f) + '</div>';
     }
-    var sum = fn ? '<div class="sum">' + fn.txt + '<small>ст. 13.11 ' + fn.part + ' КоАП</small></div>'
+    var sum = fn ? '<div class="sum">' + fn.txt + '<small>' + fn.tier + ' · ст. 13.11 ' + fn.part + ' КоАП</small></div>'
       : '<div class="sum ' + (f.level === 'risk' ? 'a' : (f.level === 'ok' ? 'k' : 'c')) + '">' +
         (f.level === 'risk' ? 'риск' : (f.level === 'ok' ? '✓' : (f.level === 'check' ? 'проверьте' : ''))) + (f.ref ? '<small>' + esc(f.ref) + '</small>' : '') + '</div>';
     return '<div class="entry' + (body ? '' : ' min') + '"><span class="k">' + (n < 10 ? '0' : '') + n + '</span><div><div class="hd"><span class="mark ' + m[0] + '">' + m[1] + '</span><h3>' + esc(f.title) + '</h3>' +
       (f.where ? '<div class="wh">' + esc(f.where) + '</div>' : '') + '</div>' + body + '</div>' + sum + '</div>';
   }
 
+  function ownerLine(r) {
+    var o = r.owner, bits = [];
+    if (r.platform) bits.push('сайт на ' + r.platform);
+    if (o && o.inn) bits.push((o.kind === 'ИП' ? 'ИП' : 'организация') + ({'микро': ', микропредприятие', 'малое': ', малое предприятие', 'среднее': ', среднее предприятие'}[o.msp] || '') + ' · ИНН ' + o.inn);
+    return bits.length ? '<br>' + esc(bits.join(' · ')) : '';
+  }
   function protoNo(id) { var n = 0; for (var i = 0; i < id.length; i++) n = (n * 31 + id.charCodeAt(i)) % 10000; return '152-' + String(n).padStart(4, '0'); }
 
   function renderResult(r, id) {
@@ -141,8 +178,9 @@
       var fa = fineOf(a), fb = fineOf(b);
       return (order[a.level] - order[b.level]) || ((fb ? fb.max : 0) - (fa ? fa.max : 0));
     });
-    var parts = {}, total = 0, top = null;
-    problems.forEach(function (f) { var fn = fineOf(f); if (fn && !parts[fn.part]) { parts[fn.part] = 1; total += fn.max; if (!top) top = f; } });
+    OWNER = r.owner || null; SHOTS = r.shots || {}; MAINSHOT = r.shot || ''; PLATFORM = r.platform || '';
+    var total = 0, top = null, topFn = null, nFine = 0;
+    problems.forEach(function (f) { var fn = fineOf(f); if (fn) { nFine++; if (fn.max > total) { total = fn.max; top = f; topFn = fn; } } });
     var pct = Math.max(0, Math.min(100, 100 - r.score));
     var col = c.fine ? 'var(--fine)' : (c.risk ? 'var(--risk)' : 'var(--ok)');
     var ring = 'conic-gradient(' + col + ' 0 ' + (c.fine || c.risk ? pct : 100) + '%,#EFE9DC 0)';
@@ -150,7 +188,7 @@
       : (c.risk ? 'Прямых нарушений не видно, но есть риски' : 'Серьёзных проблем не нашли');
     var lead = top ? 'Самое дорогое — «' + top.title + '». Его стоит исправить первым.'
       : (c.risk ? 'Риски стоит убрать до проверки или жалобы посетителя.' : 'Подключите мониторинг, чтобы узнать, если что-то сломается после обновления сайта.');
-    var fbox = total ? '<div class="fbox"><small>Возможный штраф</small><b>до ' + money(total) + '</b><span>сумма верхних границ по ст. 13.11 КоАП</span></div>'
+    var fbox = total ? '<div class="fbox"><small>Самое дорогое нарушение</small><b>до ' + money(total) + '</b><span>' + topFn.tier + ', ст. 13.11 ' + topFn.part + ' КоАП</span><em>Суммы предварительные, сверяются с юристом. Штрафы не складываются — каждый указан в своём пункте.</em></div>'
       : (c.risk ? '<div class="fbox r"><small>Штрафных нарушений</small><b>не найдено</b><span>но есть риски — см. ниже</span></div>'
         : '<div class="fbox k"><small>Штрафных нарушений</small><b>не найдено</b><span>по открытым признакам</span></div>');
     var offer = problems.length
@@ -162,7 +200,7 @@
     var html = '<header class="top rt"><div class="in"><a class="logo" href="#home"><i>152</i>Сайт152</a><a class="btn" href="#check">Проверить другой сайт</a></div></header>' +
       '<div class="rp"><div class="crumb"><a href="#home">Проверка</a> → протокол</div><div class="sheet">' +
       '<div class="shead"><div><div class="t">ПРОТОКОЛ ПРОВЕРКИ № ' + protoNo(id) + '</div><h1>' + esc(r.host) + '</h1>' +
-      '<div class="m">' + esc(r.checked_at) + ' · ' + esc(r.pages) + ' ' + plural(r.pages, 'страница', 'страницы', 'страниц') + ' · ' + r.requests.length + ' запросов · ' + esc(r.seconds) + ' с' + (r.medical ? '<br>медицинская организация' : '') + '</div></div>' +
+      '<div class="m">' + esc(r.checked_at) + ' · ' + esc(r.pages) + ' ' + plural(r.pages, 'страница', 'страницы', 'страниц') + ' · ' + r.requests.length + ' запросов · ' + esc(r.seconds) + ' с' + (r.medical ? '<br>медицинская организация' : '') + ownerLine(r) + '</div></div>' +
       '<div class="acts"><a class="btn ghost" href="#" id="print">PDF</a><a class="btn ghost" href="#" id="share">Поделиться</a></div></div>' +
       '<div class="verdict"><div class="score" style="background:' + ring + '"><div><div><b>' + r.score + '</b><br><span>из 100</span></div></div></div>' +
       '<div><h2>' + esc(head) + '</h2><p>' + esc(lead) + '</p><div class="cnts"><span class="f"><b>' + c.fine + '</b>штраф</span><span class="r"><b>' + c.risk + '</b>риски</span><span><b>' + c.check + '</b>проверьте</span><span class="k"><b>' + c.ok + '</b>в порядке</span></div></div>' +
@@ -174,9 +212,9 @@
         return '<tr class="' + (q.own ? '' : 'ext') + '"><td>' + esc(Number(q.t).toFixed(2)) + '</td><td>' + esc(q.m) + '</td><td class="h">' + esc(q.host + q.path) + '</td><td><span class="cc ' + ccClass(q.cc) + '">' + esc(q.cc) + '</span></td></tr>';
       }).join('') + '</tbody></table></div><p class="note">Всё, что сайт загрузил до согласия посетителя. Страна — по адресу сервера.</p></div>' +
       (r.shot ? '<div id="ts" hidden><img class="shotimg" alt="Первый экран сайта" src="' + esc(r.shot) + '"><p class="note">Первый экран, как его видит посетитель до согласия.</p></div>' : '') +
-      '<div class="sign"><div>Техническая проверка главной страницы, контактов, политики и документов<br>по открытым признакам, не юридическое заключение.<br>Суммы — для организаций, по ст. 13.11 КоАП РФ.</div><div class="st">САЙТ152<br>ПРОВЕРЕНО<br>' + esc(String(r.checked_at).slice(0, 10)) + '</div></div>' +
+      '<div class="sign"><div>Техническая проверка главной страницы, контактов, политики и документов<br>по открытым признакам, не юридическое заключение.<br>Суммы — верхние границы по ст. 13.11 КоАП РФ с учётом статуса владельца, предварительно.</div><div class="st">САЙТ152<br>ПРОВЕРЕНО<br>' + esc(String(r.checked_at).slice(0, 10)) + '</div></div>' +
       '</div></div>' +
-      (problems.length ? '<div class="sticky"><div>' + (total ? '<b>до ' + money(total) + '</b>возможный штраф' : '<b style="color:var(--risk)">' + problems.length + ' ' + plural(problems.length, 'замечание', 'замечания', 'замечаний') + '</b>в протоколе') + '</div><a class="btn" href="' + ORDER + '" target="_blank" rel="noopener">Исправить</a></div>' : '');
+      (problems.length ? '<div class="sticky"><div>' + (total ? '<b>до ' + money(total) + '</b>самое дорогое нарушение' : '<b style="color:var(--risk)">' + problems.length + ' ' + plural(problems.length, 'замечание', 'замечания', 'замечаний') + '</b>в протоколе') + '</div><a class="btn" href="' + ORDER + '" target="_blank" rel="noopener">Исправить</a></div>' : '');
     var sc = $('s-result');
     sc.innerHTML = html;
     show('result');
@@ -192,7 +230,17 @@
     sc.querySelectorAll('[data-inv]').forEach(function (b) {
       b.addEventListener('click', function (e) { e.preventDefault(); window.S152Invoice.open({host: r.host, report: id, product: b.dataset.inv}); });
     });
-    $('print').addEventListener('click', function (e) { e.preventDefault(); window.print(); });
+    sc.querySelectorAll('.codebox .copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var code = b.parentNode.querySelector('code').textContent;
+        (navigator.clipboard ? navigator.clipboard.writeText(code) : Promise.reject()).then(function () { b.textContent = 'Скопировано'; }).catch(function () { window.prompt('Код', code); });
+      });
+    });
+    $('print').addEventListener('click', function (e) {
+      e.preventDefault();
+      var t0 = document.title; document.title = 'Протокол ' + protoNo(id) + ' ' + r.host;
+      window.print(); document.title = t0;
+    });
     $('share').addEventListener('click', function (e) {
       e.preventDefault();
       var link = location.href.split('#')[0] + '#r=' + id;

@@ -253,7 +253,7 @@ footer .in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;bo
 .inv-cond{font-size:12px;border-bottom:2px solid #000;padding-bottom:12px}
 .inv-sign{display:flex;align-items:flex-end;gap:12px;margin-top:28px}.inv-sign i{flex:0 0 180px;border-bottom:1px solid #000;height:18px}
 @media (max-width:620px){#s-invoice{padding:12px 6px 30px}.inv-sheet{padding:18px 12px;font-size:11px}.inv-sheet h1{font-size:15px}.inv-bank td{word-break:break-all}.inv-items th,.inv-items td{padding:3px}.inv-parties td:first-child{width:76px}}
-@media print{body *{visibility:hidden}#s-invoice,#s-invoice *{visibility:visible}#s-invoice{position:absolute;left:0;top:0;width:100%;padding:0;background:#fff}.inv-bar{display:none}.inv-sheet{box-shadow:none;padding:0;max-width:none}@page{size:A4;margin:14mm}}
+@media print{body:has(#s-invoice.on) *{visibility:hidden}#s-invoice,#s-invoice *{visibility:visible!important}#s-invoice{position:absolute;left:0;top:0;width:100%;padding:0;background:#fff}.inv-bar{display:none}.inv-sheet{box-shadow:none;padding:0;max-width:none}@page{size:A4;margin:14mm}}
 
 .formerr{color:var(--fine);font-size:14px;margin-top:10px}.formerr:empty{display:none}.cta .formerr{color:#FFD8D3}
 .crumb a{color:inherit}
@@ -545,6 +545,36 @@ footer .in{border-top:2px dotted var(--line)}
 .im-box{border-radius:var(--r);border:3px solid var(--ink);background:var(--card)}
 .im-box input,.im-box select{border-radius:6px;border:2px solid var(--line)}
 .im-org{border-radius:6px;background:var(--stol)}
+/* new engine fields: screenshots, ready fix code, fine note */
+.fshot{margin:6px 0 0;border:2px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;max-width:520px}
+.fshot img{display:block;width:100%;height:auto;max-height:360px;object-fit:cover;object-position:top}
+.fshot figcaption{font:400 13px var(--sans);color:var(--mut);padding:6px 10px;border-top:1px dotted var(--line)}
+.entry .body .fix{grid-column:1/-1;margin-top:6px;padding:16px 18px;border:2px solid var(--ok);border-radius:10px;background:var(--ok-bg)}
+.entry .body .fix h4{color:var(--ok);margin-bottom:8px}
+.codebox{position:relative;margin-top:10px}
+.codebox pre{margin:0;padding-top:44px!important;max-height:300px;overflow:auto;background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:13px/1.55 var(--mono);color:var(--ink);white-space:pre}
+.codebox .copy{position:absolute;top:8px;right:8px;font:700 13px var(--mono);background:var(--marker);border:2px solid var(--ink);padding:4px 10px;cursor:pointer}
+.chk2{font-size:15px;color:var(--ink2);margin:10px 0 0}.chk2 b{color:var(--ok)}
+.src2{font-size:14px;color:var(--mut);margin:10px 0 0}
+.fbox em{display:block;font:400 12.5px/1.4 var(--sans);font-style:normal;color:var(--mut);margin-top:8px}
+@media print{
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body,#s-result{background:#fff!important}
+ .rp{margin:0 auto;padding:0;max-width:none}
+ .sheet{box-shadow:none;border-radius:0;padding:18px 0 0}
+ .sheet:before{height:5px}
+ .entry,.fshot,.fix,.verdict,.sign{break-inside:avoid}
+ .codebox .copy{display:none}
+ .codebox pre{max-height:none;padding-top:12px!important;white-space:pre-wrap;word-break:break-all}
+ .fbox{transform:none}
+ #ta,#tq,#ts{display:none!important}
+ .sheet{background:#fff}
+ .verdict{grid-template-columns:130px 1fr 230px;justify-items:stretch}
+ .score{width:130px;height:130px}.score div{width:102px;height:102px;background:#fff}
+ .entry{grid-template-columns:40px 1fr 160px}.entry .k{display:block}.entry .sum{text-align:right}
+ .entry .body{grid-template-columns:1fr 1fr}
+ @page{size:A4;margin:12mm}
+}
 @media (max-width:980px){
  #s-home>section>.in:not(:has(.cta)),#s-home>.band>.in,#s-clinic>section>.in:not(:has(.cta)),#s-clinic>.band>.in{padding:34px 28px 38px}
  .hero h1{font-size:38px}h2{font-size:27px}.band h2{font-size:25px}
@@ -609,7 +639,7 @@ footer .in{border-top:2px dotted var(--line)}
     <div><span>1.40 с</span><span>cdn.jsdelivr.net/npm/swiper</span><span class="cc us">US</span></div>
    </div>
   </div>
-  <div class="total"><small>Возможный штраф</small><b>до 1 000 000 ₽</b></div>
+  <div class="total"><small>Самое дорогое нарушение</small><b>до 700 000 ₽</b></div>
  </div>
 </div></section>
 
@@ -777,6 +807,6 @@ footer .in{border-top:2px dotted var(--line)}
 <section class="scene" id="s-result"></section>
 <section class="scene" id="s-invoice"></section>
 <script src="invoice.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261212e"></script>
 </body>
 </html>
