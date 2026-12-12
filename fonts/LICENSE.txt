@@ -1,0 +1,6 @@
+Шрифты этой папки распространяются по лицензии SIL Open Font License 1.1 (https://openfontlicense.org/open-font-license-official-text/).
+Файлы урезаны до кириллицы и латиницы и переведены в WOFF2.
+
+Unbounded: Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+Onest: Copyright 2021 The Onest Project Authors (https://github.com/simpals/onest)
+JetBrainsMono: Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
